@@ -1,0 +1,8 @@
+{
+  "model": "claude-opus-5-5",
+  "effortLevel": "medium",
+  "permissions": {
+    "allow": ["Bash(bash .claude/kit/update.sh check)"],
+    "deny": ["Bash(rm *)","Bash(rmdir *)","Bash(unlink *)","Bash(trash *)","Bash(shred *)","Bash(srm *)","Bash(find * -delete)","Bash(find * -delete *)"]
+  }
+}

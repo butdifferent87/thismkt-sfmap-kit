@@ -1,0 +1,20 @@
+.claude/kit/kit.json
+.claude/kit/manifest.txt
+.claude/kit/rules.md
+.claude/kit/settings.base.json
+.claude/kit/update.sh
+.claude/kit/바뀐점.md
+.claude/kit/옮겨적기.md
+.claude/skills/fuyu-sfmap-kit-collect/SKILL.md
+.claude/skills/fuyu-sfmap-kit-map-card/SKILL.md
+.claude/skills/fuyu-sfmap-kit-map-page/SKILL.md
+.claude/skills/fuyu-sfmap-kit-map-page/틀.html
+.claude/skills/fuyu-sfmap-kit-map-target/SKILL.md
+.claude/skills/fuyu-sfmap-kit-quotes/SKILL.md
+.claude/skills/fuyu-sfmap-kit-start/SKILL.md
+도구/유튜브댓글.js
+도구/인용확인.js
+도구/지도만들기.js
+도구/클리앙받기.js
+도구/클리앙찾기.js
+먼저 읽어 주세요.txt

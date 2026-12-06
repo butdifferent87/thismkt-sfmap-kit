@@ -8,7 +8,7 @@ set -e
 export LC_ALL=en_US.UTF-8
 cd "$(dirname "$0")"
 mkdir -p dist
-D="kit/우리손님_성실지"
+D="kit/thismkt-sfmap-kit"
 ( cd "$D"
   cp .claude/settings.json .claude/kit/settings.base.json
   { find .claude/kit -type f -not -name '.DS_Store' -not -name manifest.txt
@@ -17,10 +17,10 @@ D="kit/우리손님_성실지"
     [ -f '먼저 읽어 주세요.txt' ] && echo '먼저 읽어 주세요.txt'
     find 도구 -maxdepth 1 -type f -name '*.js'
   } | sed 's|^\./||' | LC_ALL=C sort -u > .claude/kit/manifest.txt )
-( cd kit && rm -f ../dist/sfmap-kit.zip && zip -qr -X ../dist/sfmap-kit.zip 우리손님_성실지 -x '*.DS_Store' )
+( cd kit && rm -f ../dist/sfmap-kit.zip && zip -qr -X ../dist/sfmap-kit.zip thismkt-sfmap-kit -x '*.DS_Store' )
 V=$(plutil -extract version raw -o - "$D/.claude/kit/kit.json")
 REPO=$(plutil -extract repo raw -o - "$D/.claude/kit/kit.json")
 printf '{"sfmap":"%s"}\n' "$V" > dist/versions.json
 awk '/^## /{n++} n==1' "$D/.claude/kit/바뀐점.md" > dist/release-notes.md
 echo "만든 것: dist/sfmap-kit.zip(성실지 $V) · dist/versions.json · dist/release-notes.md"
-echo "올리기(오너가 직접): gh release create \"v$V\" dist/sfmap-kit.zip dist/versions.json --repo \"$REPO\" --title \"우리손님 성실지 키트 $V\" --notes-file dist/release-notes.md"
+echo "올리기(오너가 직접): gh release create \"v$V\" dist/sfmap-kit.zip dist/versions.json --repo \"$REPO\" --title \"나의 고객 성공과 실패 지도 키트 $V\" --notes-file dist/release-notes.md"

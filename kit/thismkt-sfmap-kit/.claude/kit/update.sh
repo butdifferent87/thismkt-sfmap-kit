@@ -1,7 +1,9 @@
 #!/bin/bash
 # 키트 업데이트 (후유 키트 공통)
 # 쓰는 법 (이 폴더 맨 위에서):
-#   bash .claude/kit/update.sh check   → 새 버전이 있는지만 본다. 아무것도 바꾸지 않는다.
+#   bash .claude/kit/update.sh check   → 새 버전이 있는지만 본다. 키트는 바꾸지 않는다.
+#                                        첫걸음 매뉴얼이 새로 바뀌었으면 「매뉴얼 새 버전」 한 줄도 보여 주고,
+#                                        알려 준 버전을 .claude/매뉴얼_본버전.txt 에 적어 둔다(같은 걸 두 번 알리지 않으려고).
 #   bash .claude/kit/update.sh apply   → 새 버전을 받아 「키트 파일」만 바꿔 끼운다.
 #
 # 지키는 것
@@ -33,6 +35,25 @@ newer() {
 KIT=$(jget "$KITJSON" kit); VER=$(jget "$KITJSON" version); REPO=$(jget "$KITJSON" repo); ASSET=$(jget "$KITJSON" asset)
 PF=$(jget "$KITJSON" progress_format); PF=${PF:-1}
 case "$KIT" in system|sfmap) ;; *) echo "실패: kit.json의 kit 값이 이상해요"; exit 1;; esac
+
+# 첫걸음 매뉴얼 새 버전 알림(check 때만). 묻지 않고 한 줄만 보여 준다. 실패해도 조용히 넘어간다.
+manual_check() {
+  local MURL MVER SEEN MJSON MLATEST MCHG SEENF=".claude/매뉴얼_본버전.txt"
+  MURL=$(jget "$KITJSON" manual_url); MVER=$(jget "$KITJSON" manual_version)
+  [[ "$MURL" =~ ^https://[A-Za-z0-9-]+\.github\.io/[A-Za-z0-9._-]+/$ ]] || return 0
+  [[ "$MVER" =~ ^[0-9]+(\.[0-9]+)*$ ]] || MVER=0
+  SEEN=""; [ -f "$SEENF" ] && SEEN=$(head -c 20 "$SEENF" | tr -cd '0-9.')
+  [[ "$SEEN" =~ ^[0-9]+(\.[0-9]+)*$ ]] && newer "$SEEN" "$MVER" && MVER="$SEEN"
+  MJSON=$(curl -fsSL --max-time 10 "${MURL}version.json" 2>/dev/null) || return 0
+  MLATEST=$(printf '%s' "$MJSON" | plutil -extract version raw -o - - 2>/dev/null)
+  [[ "$MLATEST" =~ ^[0-9]+(\.[0-9]+)*$ ]] || return 0
+  newer "$MLATEST" "$MVER" || return 0
+  MCHG=$(printf '%s' "$MJSON" | plutil -extract changes raw -o - - 2>/dev/null | tr -d '\000-\037' | cut -c1-200)
+  echo "매뉴얼 새 버전: $MLATEST · ${MCHG:-바뀐 점은 매뉴얼 맨 위에 있어요} · $MURL"
+  printf '%s\n' "$MLATEST" > "$SEENF" 2>/dev/null
+  return 0
+}
+[ "${1:-check}" = check ] && manual_check
 if ! [[ "$REPO" =~ ^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$ ]] || [[ "$REPO" == *"<"* ]]; then
   echo "꺼짐: 업데이트 주소가 아직 정해지지 않았어요"; exit 0; fi
 if ! [[ "$ASSET" =~ ^[a-z0-9-]+\.zip$ ]]; then echo "실패: kit.json의 asset 값이 이상해요"; exit 1; fi

@@ -3,6 +3,8 @@
 손님이 인터넷에 직접 쓴 글과 댓글을 원문 그대로 모아서, 손님의 「성공·실패 지도(성실지)」를 한 장으로 만드는 클로드 코드 작업실이에요. 이토록 멋진 마케팅이 만들었어요.
 
 ## 받기
+**이 키트는 맥에서만 쓸 수 있어요. 윈도우는 아직 지원하지 않아요.**
+
 **[최신 버전 내려받기](https://github.com/butdifferent87/thismkt-sfmap-kit/releases/latest/download/sfmap-kit.zip)** — GitHub에 가입하지 않아도 받을 수 있어요.
 
 ## 처음 쓰는 법
